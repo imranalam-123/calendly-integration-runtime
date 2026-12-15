@@ -1,0 +1,39 @@
+{
+  "application_name": "Calendly",
+  "api_title": "Calendly Demo API",
+  "base_url": "https://api.calendly.com",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/users/me",
+      "summary": "Get current user"
+    },
+    {
+      "method": "GET",
+      "path": "/scheduled_events",
+      "summary": "List scheduled events"
+    },
+    {
+      "method": "GET",
+      "path": "/event_types",
+      "summary": "List event types"
+    }
+  ],
+  "auth_schemes": [
+    "BearerAuth"
+  ],
+  "pagination": {
+    "items_key": "collection",
+    "next_page_token": "pagination.next_page_token",
+    "next_page_url": "pagination.next_page",
+    "request_parameter": "page_token",
+    "page_size_parameter": "count",
+    "maximum_page_size": 100,
+    "maximum_pages": 100
+  },
+  "required_scopes": {
+    "users": "users:read",
+    "scheduled_events": "scheduled_events:read",
+    "event_types": "event_types:read"
+  }
+}
