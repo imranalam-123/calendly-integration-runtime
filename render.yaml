@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: generated-calendly-integration
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: SAAS_ACCESS_TOKEN
+        sync: false
+      - key: INTEGRATION_API_KEY
+        generateValue: true
