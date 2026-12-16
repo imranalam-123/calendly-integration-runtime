@@ -184,6 +184,7 @@ def list_all_collection(
     collection_name: str,
     request: Request,
     max_pages: int = 100,
+    summary_only: bool = False,
     x_integration_key: str = Header(default=""),
 ):
     require_key(x_integration_key)
@@ -205,6 +206,12 @@ def list_all_collection(
             raise HTTPException(status_code=403, detail="Only the authenticated Calendly user's data is available.")
         params["user"] = user_uri
         records = list(connector.get_all_pages(route_map[collection_name], params=params, max_pages=max_pages))
+        if summary_only:
+            return {
+                "count": len(records),
+                "pages_fetched": connector.last_pages_fetched,
+                "pages_limit": max_pages,
+            }
         return {"collection": records, "count": len(records), "pages_limit": max_pages}
     except httpx.HTTPStatusError as exc:
         raise HTTPException(status_code=exc.response.status_code, detail=api_error(exc))
