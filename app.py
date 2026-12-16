@@ -201,6 +201,7 @@ def list_all_collection(
         user_uri = current_user_uri(connector)
         params = dict(request.query_params)
         params.pop("max_pages", None)
+        params.pop("summary_only", None)
         supplied_user = params.get("user")
         if supplied_user and supplied_user != user_uri:
             raise HTTPException(status_code=403, detail="Only the authenticated Calendly user's data is available.")
