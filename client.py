@@ -34,8 +34,10 @@ class CalendlyClient:
         if not isinstance(max_pages, int) or max_pages < 1 or max_pages > 100:
             raise ValueError('max_pages must be between 1 and 100')
         seen_tokens = set()
+        self.last_pages_fetched = 0
         for _page_number in range(max_pages):
             payload = self.request('GET', path, params=current_params)
+            self.last_pages_fetched += 1
             items = payload.get('collection')
             if items is None:
                 items = payload.get('data', [])
