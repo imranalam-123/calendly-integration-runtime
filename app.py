@@ -23,7 +23,9 @@ API_ENDPOINTS = [
   }
 ]
 ALLOWED_PATHS = {item["path"] for item in API_ENDPOINTS}
-EXPECTED_KEY = os.getenv("INTEGRATION_API_KEY")
+# The old INTEGRATION_API_KEY was exposed in a screenshot. Do not accept it.
+# Render generates a fresh value for INTEGRATION_API_KEY_V2 during Blueprint sync.
+EXPECTED_KEY = os.getenv("INTEGRATION_API_KEY_V2")
 
 def require_key(value):
     if not EXPECTED_KEY or not value or not hmac.compare_digest(value, EXPECTED_KEY):
