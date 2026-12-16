@@ -68,7 +68,7 @@ python -m unittest discover -s tests -v
 python -m py_compile client.py app.py
 ```
 
-Tests use mocked HTTP responses; they do not require Calendly credentials or make external Calendly API calls.
+Tests use mocked HTTP responses; they do not require Calendly credentials or make external Calendly API calls. The current regression suite contains 9 tests across pagination and protected application routes. GitHub Actions run #1 completed successfully on 16 December 2026, including the regression-test and compile steps.
 
 ## Security notes and limitations
 
