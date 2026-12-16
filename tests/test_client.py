@@ -30,6 +30,19 @@ class CalendlyPaginationTests(unittest.TestCase):
                 close()
         self.assertEqual([item["uri"] for item in records], ["record-1", "record-2"])
         self.assertEqual(seen[1].get("page_token"), "cursor-2")
+        self.assertEqual(client.last_pages_fetched, 2)
+
+    def test_max_pages_must_be_between_1_and_100(self):
+        client = CalendlyClient(token="test-token", transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, json={"collection": [], "pagination": {}})
+        ))
+        try:
+            with self.assertRaises(ValueError):
+                list(client.get_all_pages("/scheduled_events", {"user": USER}, max_pages=0))
+            with self.assertRaises(ValueError):
+                list(client.get_all_pages("/scheduled_events", {"user": USER}, max_pages=101))
+        finally:
+            client.close()
 
     def test_count_is_clamped_to_100(self):
         seen = []
