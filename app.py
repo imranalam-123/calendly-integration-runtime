@@ -6,18 +6,6 @@ from client import CalendlyClient
 
 app = FastAPI(title="calendly integration runtime")
 
-@app.on_event("startup")
-def run_optional_live_verification():
-    # One-time, opt-in diagnostic. It emits only aggregate status/counts,
-    # never credentials, the Calendly user URI, or event records.
-    if os.getenv("RUN_LIVE_VERIFY_ON_STARTUP", "").lower() != "true":
-        return
-    try:
-        from live_verify import main as run_live_verify
-        exit_code = run_live_verify()
-        print(f"LIVE_VERIFY_EXIT={exit_code}")
-    except Exception as exc:
-        print(f"LIVE_VERIFY_FATAL error_type={type(exc).__name__}")
 API_ENDPOINTS = [
   {
     "method": "GET",
